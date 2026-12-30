@@ -15,7 +15,7 @@ fieldset svg{flex:none}
 .choices input:checked+span{background:#14324a;border-color:#14324a;color:#fff}
 .choices input:focus-visible+span{outline:3px solid #f59f00}
 .name{display:block;margin-bottom:12px}
-.name input{display:block;width:100%;padding:12px;font:inherit}
+.name input,.name select{display:block;width:100%;padding:12px;font:inherit}
 .consent{display:block;margin:16px 0}
 button{width:100%;padding:14px;font:inherit;background:#1c7ed6;color:#fff;border:0;border-radius:10px}
 .result{text-align:center;padding-top:80px}
