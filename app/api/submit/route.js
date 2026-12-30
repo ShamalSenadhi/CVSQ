@@ -2,7 +2,12 @@ import { QUESTIONS } from '../../questions';
 
 export async function POST(req) {
   const body = await req.json().catch(() => null);
-  const name = String(body?.name ?? '').slice(0, 80).replace(/^[=+\-@\s]+/, '');
+  const clean = v => String(v ?? '').slice(0, 80).replace(/^[=+\-@\s]+/, '');
+  const name = clean(body?.name);
+  const job = clean(body?.job);
+  const age = Number(body?.age);
+  const gender = body?.gender;
+  if (!['Female', 'Male', 'Other', 'Prefer not to say'].includes(gender) || !name || !job || !Number.isInteger(age) || age < 5 || age > 100) return Response.json({ error: 'Check your details' }, { status: 400 });
   let score = 0;
   const cells = [];
   for (const [id] of QUESTIONS) {
@@ -15,7 +20,7 @@ export async function POST(req) {
   const positive = score >= 6;
   const res = await fetch(process.env.SHEET_WEBHOOK_URL, {
     method: 'POST',
-    body: JSON.stringify({ secret: process.env.SHEET_SECRET, row: [name, score, positive ? 'Yes' : 'No', ...cells], ids: QUESTIONS.map(q => q[0]) }),
+    body: JSON.stringify({ secret: process.env.SHEET_SECRET, row: [name, age, gender, job, score, positive ? 'Yes' : 'No', ...cells], ids: QUESTIONS.map(q => q[0]) }),
   }).catch(() => null);
   const saved = res?.ok && (await res.text()) === 'ok';
   if (!saved) return Response.json({ error: 'Save failed' }, { status: 502 });
