@@ -5,6 +5,8 @@ import Icon from './Icon';
 
 export default function Page() {
   const [name, setName] = useState('');
+  const [age, setAge] = useState('');
+  const [job, setJob] = useState('');
   const [a, setA] = useState({});
   const [state, setState] = useState({});
   const done = QUESTIONS.filter(([id]) => a[id] && (a[id].f === 0 || a[id].i)).length;
@@ -14,7 +16,7 @@ export default function Page() {
     e.preventDefault();
     setState({ busy: true });
     try {
-      const res = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, answers: a }) });
+      const res = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, age, job, answers: a }) });
       if (!res.ok) throw new Error();
       setState({ result: await res.json() });
     } catch {
@@ -44,8 +46,14 @@ export default function Page() {
     <p className="key">Occasionally: now and then, or about once a week. Often: 2 or 3 times a week, or almost every day.</p>
     <div className="progress"><progress value={done} max="16"/> {done} of 16</div>
     <form onSubmit={submit}>
-      <label className="name">Your name or ID
+      <label className="name">Name
         <input value={name} onChange={e => setName(e.target.value)} required maxLength={80}/>
+      </label>
+      <label className="name">Age (years)
+        <input type="number" min="5" max="100" value={age} onChange={e => setAge(e.target.value)} required/>
+      </label>
+      <label className="name">Occupation
+        <input value={job} onChange={e => setJob(e.target.value)} required maxLength={80}/>
       </label>
       {QUESTIONS.map(([id, text]) => <fieldset key={id}>
         <legend className="sr">{text}</legend>
@@ -56,7 +64,7 @@ export default function Page() {
           {a[id]?.f > 0 && choices(id, 'i', [[1,'Moderate'],[2,'Intense']])}
         </div>
       </fieldset>)}
-      <label className="consent"><input type="checkbox" required/> I agree to my name and answers being saved.</label>
+      <label className="consent"><input type="checkbox" required/> I agree to my details and answers being saved.</label>
       {state.error && <p role="alert">{state.error}</p>}
       <button disabled={state.busy}>{state.busy ? 'Sending…' : 'Send answers'}</button>
     </form>
