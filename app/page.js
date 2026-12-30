@@ -6,6 +6,7 @@ import Icon from './Icon';
 export default function Page() {
   const [name, setName] = useState('');
   const [age, setAge] = useState('');
+  const [gender, setGender] = useState('');
   const [job, setJob] = useState('');
   const [a, setA] = useState({});
   const [state, setState] = useState({});
@@ -16,7 +17,7 @@ export default function Page() {
     e.preventDefault();
     setState({ busy: true });
     try {
-      const res = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, age, job, answers: a }) });
+      const res = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, age, gender, job, answers: a }) });
       if (!res.ok) throw new Error();
       setState({ result: await res.json() });
     } catch {
@@ -51,6 +52,12 @@ export default function Page() {
       </label>
       <label className="name">Age (years)
         <input type="number" min="5" max="100" value={age} onChange={e => setAge(e.target.value)} required/>
+      </label>
+      <label className="name">Gender
+        <select value={gender} onChange={e => setGender(e.target.value)} required>
+          <option value="">Choose one</option>
+          {['Female', 'Male', 'Other', 'Prefer not to say'].map(g => <option key={g}>{g}</option>)}
+        </select>
       </label>
       <label className="name">Occupation
         <input value={job} onChange={e => setJob(e.target.value)} required maxLength={80}/>
