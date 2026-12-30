@@ -22,7 +22,7 @@ export async function POST(req) {
     method: 'POST',
     body: JSON.stringify({ secret: process.env.SHEET_SECRET, row: [name, age, gender, job, score, positive ? 'Yes' : 'No', ...cells], ids: QUESTIONS.map(q => q[0]) }),
   }).catch(() => null);
-  const reply = res ? await res.text() : 'no response';
-console.log('Sheet reply:', res?.status, reply.slice(0, 300), process.env.SHEET_WEBHOOK_URL ? 'URL set' : 'URL missing');
-const saved = res?.ok && reply === 'ok';
+  const saved = res?.ok && (await res.text()) === 'ok';
+  if (!saved) return Response.json({ error: 'Save failed' }, { status: 502 });
+  return Response.json({ score, positive });
 }
