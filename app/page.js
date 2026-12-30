@@ -18,7 +18,11 @@ export default function Page() {
     setState({ busy: true });
     try {
       const res = await fetch('/api/submit', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ name, age, gender, job, answers: a }) });
-      if (!res.ok) throw new Error();
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setState({ error: 'Not saved. ' + (data.error || 'Server error ' + res.status + '. Check the terminal.') });
+        return;
+      }
       setState({ result: await res.json() });
     } catch {
       setState({ error: 'Your answers were not saved. Check your connection and send again.' });
