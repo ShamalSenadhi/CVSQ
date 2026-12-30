@@ -8,7 +8,7 @@ function doPost(e) {
   const sheet = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0];
   if (sheet.getLastRow() === 0) {
     const heads = data.ids.flatMap(id => [id + '_frequency', id + '_intensity']);
-    sheet.appendRow(['time', 'name', 'score', 'cvs', ...heads]);
+    sheet.appendRow(['time', 'name', 'age', 'gender', 'occupation', 'score', 'cvs', ...heads]);
   }
   sheet.appendRow([new Date(), ...data.row]);
   lock.releaseLock();
