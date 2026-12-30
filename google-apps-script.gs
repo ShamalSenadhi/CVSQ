@@ -1,4 +1,4 @@
-const SECRET = 'change-this-long-random-text'; // same as SHEET_SECRET
+const SECRET = 'shamalsenadhicvsq'; // same as SHEET_SECRET
 
 function doPost(e) {
   const data = JSON.parse(e.postData.contents);
